@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../models/app_user.dart';
 import '../models/clothing.dart';
 import 'buy_page.dart';
+import 'detail_page.dart';
 
 class HomePage extends StatefulWidget {
   final AppUser user;
@@ -15,9 +16,13 @@ class _HomePageState extends State<HomePage> {
   int _index = 0;
 
   void _openDetail(Clothing c) {
-    // US#3 : on remplacera par la vraie page de détail
-    print('Détail demandé : ${c.title}');
-  }
+  Navigator.push(
+    context,
+    MaterialPageRoute(
+      builder: (_) => DetailPage(clothing: c, userId: widget.user.id),
+    ),
+  );
+}
 
   @override
   Widget build(BuildContext context) {
