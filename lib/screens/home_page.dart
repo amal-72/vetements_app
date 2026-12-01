@@ -1,15 +1,48 @@
 import 'package:flutter/material.dart';
 import '../models/app_user.dart';
+import '../models/clothing.dart';
+import 'buy_page.dart';
 
-class HomePage extends StatelessWidget {
+class HomePage extends StatefulWidget {
   final AppUser user;
   const HomePage({super.key, required this.user});
 
   @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
+  int _index = 0;
+
+  void _openDetail(Clothing c) {
+    // US#3 : on remplacera par la vraie page de détail
+    print('Détail demandé : ${c.title}');
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final pages = [
+      BuyPage(onSelect: _openDetail),
+      const Center(child: Text('Panier (US#4)')),
+      const Center(child: Text('Profil (US#5)')),
+    ];
+
     return Scaffold(
-      appBar: AppBar(title: const Text('Accueil')),
-      body: Center(child: Text('Bienvenue ${user.login}')),
+      appBar: AppBar(title: const Text('Vêtements App')),
+      body: pages[_index],
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: _index,
+        onTap: (i) => setState(() => _index = i),
+        selectedItemColor: Colors.indigo,
+        unselectedItemColor: Colors.grey,
+        items: const [
+          BottomNavigationBarItem(
+              icon: Icon(Icons.shopping_bag), label: 'Acheter'),
+          BottomNavigationBarItem(
+              icon: Icon(Icons.shopping_cart), label: 'Panier'),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profil'),
+        ],
+      ),
     );
   }
 }
