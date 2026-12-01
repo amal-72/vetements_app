@@ -53,12 +53,11 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyBA0MYp_YeoBZsZ3aUHgEDkBNU_7meUxnU',
-    appId: '1:559846296820:web:4083556e8bee091b2562a1',
-    messagingSenderId: '559846296820',
-    projectId: 'hotel-management-96d59',
-    authDomain: 'hotel-management-96d59.firebaseapp.com',
-    databaseURL: 'https://hotel-management-96d59-default-rtdb.europe-west1.firebasedatabase.app',
-    storageBucket: 'hotel-management-96d59.firebasestorage.app',
+    apiKey: 'AIzaSyC4biM-kekjIeH7rbaheaVwr3m9PXaU2n4',
+    appId: '1:982538308745:web:05619d2cc4382bdfaa4a58',
+    messagingSenderId: '982538308745',
+    projectId: 'vetements-app-e00ca',
+    authDomain: 'vetements-app-e00ca.firebaseapp.com',
+    storageBucket: 'vetements-app-e00ca.firebasestorage.app',
   );
 }
