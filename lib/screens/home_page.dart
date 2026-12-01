@@ -3,6 +3,7 @@ import '../models/app_user.dart';
 import '../models/clothing.dart';
 import 'buy_page.dart';
 import 'detail_page.dart';
+import 'cart_page.dart';
 
 class HomePage extends StatefulWidget {
   final AppUser user;
@@ -28,7 +29,7 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     final pages = [
       BuyPage(onSelect: _openDetail),
-      const Center(child: Text('Panier (US#4)')),
+      CartPage(userId: widget.user.id),
       const Center(child: Text('Profil (US#5)')),
     ];
 
