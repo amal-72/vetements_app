@@ -4,6 +4,7 @@ import '../models/clothing.dart';
 import 'buy_page.dart';
 import 'detail_page.dart';
 import 'cart_page.dart';
+import 'profile_page.dart';
 
 class HomePage extends StatefulWidget {
   final AppUser user;
@@ -30,8 +31,7 @@ class _HomePageState extends State<HomePage> {
     final pages = [
       BuyPage(onSelect: _openDetail),
       CartPage(userId: widget.user.id),
-      const Center(child: Text('Profil (US#5)')),
-    ];
+  ProfilePage(userId: widget.user.id),    ];
 
     return Scaffold(
       appBar: AppBar(title: const Text('Vêtements App')),
