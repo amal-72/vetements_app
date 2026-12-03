@@ -1,11 +1,13 @@
 import 'dart:convert';
 import 'dart:typed_data';
 import 'package:http/http.dart' as http;
+import '../config/secrets.dart';
 import 'category_detector.dart';
 
 class GeminiCategoryDetector implements CategoryDetector {
-  // Clé fournie au lancement : --dart-define=GEMINI_KEY=...
-  static const _apiKey = String.fromEnvironment('GEMINI_KEY');
+  // Clé lue dans lib/config/secrets.dart (ou passée avec --dart-define).
+  static const _apiKey =
+      String.fromEnvironment('GEMINI_KEY', defaultValue: Secrets.geminiKey);
   static const _model = 'gemini-3.5-flash-lite';
 
   static const categories = [
@@ -20,7 +22,7 @@ class GeminiCategoryDetector implements CategoryDetector {
   @override
   Future<String?> detect(Uint8List imageBytes, String mimeType) async {
     if (_apiKey.isEmpty) {
-      print('Clé GEMINI_KEY absente : lance avec --dart-define=GEMINI_KEY=...');
+      print('Clé Gemini absente : renseigne-la dans lib/config/secrets.dart');
       return null;
     }
     final uri = Uri.parse(

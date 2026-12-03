@@ -6,7 +6,6 @@ import '../widgets/clothing_image.dart';
 class DetailPage extends StatelessWidget {
   final Clothing clothing;
   final String userId;
-
   DetailPage({super.key, required this.clothing, required this.userId});
 
   final _cart = CartService();
@@ -29,19 +28,16 @@ class DetailPage extends StatelessWidget {
     }
   }
 
-  Widget _row(String label, String value) {
+  Widget _info(IconData icon, String label, String value) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4),
+      padding: const EdgeInsets.symmetric(vertical: 8),
       child: Row(
         children: [
-          SizedBox(
-            width: 100,
-            child: Text(
-              label,
-              style: const TextStyle(fontWeight: FontWeight.bold),
-            ),
-          ),
-          Expanded(child: Text(value)),
+          Icon(icon, size: 20, color: Colors.grey.shade600),
+          const SizedBox(width: 12),
+          Text(label, style: TextStyle(color: Colors.grey.shade600)),
+          const Spacer(),
+          Text(value, style: const TextStyle(fontWeight: FontWeight.w600)),
         ],
       ),
     );
@@ -49,32 +45,68 @@ class DetailPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+
     return Scaffold(
-      appBar: AppBar(title: Text(clothing.title)),
+      appBar: AppBar(title: const Text('Détail')),
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 500),
           child: ListView(
             padding: const EdgeInsets.all(16),
             children: [
-              SizedBox(
-                height: 300,
-                child: ClothingImage(
-                  source: clothing.imageUrl,
-                  fit: BoxFit.contain,
+              Card(
+                clipBehavior: Clip.antiAlias,
+                child: SizedBox(
+                  height: 320,
+                  child: ClothingImage(
+                    source: clothing.imageUrl,
+                    fit: BoxFit.contain,
+                  ),
                 ),
               ),
               const SizedBox(height: 16),
-              Text(
-                clothing.title,
-                style: const TextStyle(
-                    fontSize: 22, fontWeight: FontWeight.bold),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: Text(
+                      clothing.title,
+                      style: const TextStyle(
+                        fontSize: 22,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                  Text(
+                    '${clothing.price.toStringAsFixed(2)} €',
+                    style: TextStyle(
+                      fontSize: 22,
+                      fontWeight: FontWeight.bold,
+                      color: scheme.primary,
+                    ),
+                  ),
+                ],
               ),
-              const SizedBox(height: 8),
-              _row('Catégorie', clothing.category),
-              _row('Taille', clothing.size),
-              _row('Marque', clothing.brand),
-              _row('Prix', '${clothing.price.toStringAsFixed(2)} €'),
+              const SizedBox(height: 12),
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 8,
+                  ),
+                  child: Column(
+                    children: [
+                      _info(Icons.category_outlined, 'Catégorie',
+                          clothing.category),
+                      const Divider(height: 1),
+                      _info(Icons.straighten, 'Taille', clothing.size),
+                      const Divider(height: 1),
+                      _info(Icons.sell_outlined, 'Marque', clothing.brand),
+                    ],
+                  ),
+                ),
+              ),
               const SizedBox(height: 24),
               Row(
                 children: [
@@ -86,9 +118,11 @@ class DetailPage extends StatelessWidget {
                   ),
                   const SizedBox(width: 12),
                   Expanded(
-                    child: ElevatedButton(
+                    flex: 2,
+                    child: ElevatedButton.icon(
                       onPressed: () => _addToCart(context),
-                      child: const Text('Ajouter au panier'),
+                      icon: const Icon(Icons.add_shopping_cart),
+                      label: const Text('Ajouter au panier'),
                     ),
                   ),
                 ],
