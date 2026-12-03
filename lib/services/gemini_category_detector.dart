@@ -1,13 +1,17 @@
 import 'dart:convert';
-import 'dart:typed_data';
+
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
+
 import '../config/secrets.dart';
 import 'category_detector.dart';
 
 class GeminiCategoryDetector implements CategoryDetector {
   // Clé lue dans lib/config/secrets.dart (ou passée avec --dart-define).
-  static const _apiKey =
-      String.fromEnvironment('GEMINI_KEY', defaultValue: Secrets.geminiKey);
+  static const _apiKey = String.fromEnvironment(
+    'GEMINI_KEY',
+    defaultValue: Secrets.geminiKey,
+  );
   static const _model = 'gemini-3.5-flash-lite';
 
   static const categories = [
@@ -22,13 +26,16 @@ class GeminiCategoryDetector implements CategoryDetector {
   @override
   Future<String?> detect(Uint8List imageBytes, String mimeType) async {
     if (_apiKey.isEmpty) {
-      print('Clé Gemini absente : renseigne-la dans lib/config/secrets.dart');
+      debugPrint(
+        'Clé Gemini absente : renseigne-la dans lib/config/secrets.dart',
+      );
       return null;
     }
     final uri = Uri.parse(
       'https://generativelanguage.googleapis.com/v1beta/models/$_model:generateContent',
     );
-    final prompt = 'Quelle est la catégorie du vêtement sur cette image ? '
+    final prompt =
+        'Quelle est la catégorie du vêtement sur cette image ? '
         'Réponds par un seul mot, exactement parmi : ${categories.join(', ')}.';
 
     try {
@@ -57,7 +64,7 @@ class GeminiCategoryDetector implements CategoryDetector {
       );
 
       if (res.statusCode != 200) {
-        print('Erreur Gemini ${res.statusCode} : ${res.body}');
+        debugPrint('Erreur Gemini ${res.statusCode} : ${res.body}');
         return null;
       }
 
@@ -72,10 +79,10 @@ class GeminiCategoryDetector implements CategoryDetector {
       for (final c in categories) {
         if (text.contains(c.toLowerCase())) return c;
       }
-      print('Réponse Gemini non reconnue : $text');
+      debugPrint('Réponse Gemini non reconnue : $text');
       return null;
     } catch (e) {
-      print('Erreur détection catégorie : $e');
+      debugPrint('Erreur détection catégorie : $e');
       return null;
     }
   }

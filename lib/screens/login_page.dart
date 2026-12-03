@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../services/auth_service.dart';
 import 'home_page.dart';
 
@@ -68,15 +69,16 @@ class _LoginPageState extends State<LoginPage> {
                       CircleAvatar(
                         radius: 32,
                         backgroundColor: scheme.primary.withValues(alpha: 0.12),
-                        child: Icon(Icons.checkroom,
-                            size: 34, color: scheme.primary),
+                        child: Icon(
+                          Icons.checkroom,
+                          size: 34,
+                          color: scheme.primary,
+                        ),
                       ),
                       const SizedBox(height: 16),
                       Text(
                         'Bienvenue',
-                        style: Theme.of(context)
-                            .textTheme
-                            .headlineSmall
+                        style: Theme.of(context).textTheme.headlineSmall
                             ?.copyWith(fontWeight: FontWeight.w600),
                       ),
                       const SizedBox(height: 4),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../models/clothing.dart';
 import '../services/cart_service.dart';
 import '../widgets/clothing_image.dart';
@@ -14,16 +15,15 @@ class DetailPage extends StatelessWidget {
     try {
       await _cart.addToCart(userId, clothing.id);
       if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Ajouté au panier')),
-        );
+        ScaffoldMessenger.of(context)
+            .showSnackBar(const SnackBar(content: Text('Ajouté au panier')));
       }
     } catch (e) {
-      print('Erreur ajout panier : $e');
+      debugPrint('Erreur ajout panier : $e');
       if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text("Erreur lors de l'ajout")),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(const SnackBar(content: Text("Erreur lors de l'ajout")));
       }
     }
   }
@@ -97,8 +97,11 @@ class DetailPage extends StatelessWidget {
                   ),
                   child: Column(
                     children: [
-                      _info(Icons.category_outlined, 'Catégorie',
-                          clothing.category),
+                      _info(
+                        Icons.category_outlined,
+                        'Catégorie',
+                        clothing.category,
+                      ),
                       const Divider(height: 1),
                       _info(Icons.straighten, 'Taille', clothing.size),
                       const Divider(height: 1),

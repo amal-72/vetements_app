@@ -1,4 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter/foundation.dart';
+
 import '../models/clothing.dart';
 
 class CartService {
@@ -8,8 +10,9 @@ class CartService {
   /// Ajoute l'id du vêtement dans le champ "cart" de l'utilisateur.
   Future<void> addToCart(String userId, String clothingId) async {
     if (userId.isEmpty || clothingId.isEmpty) {
-      print('addToCart : userId ou clothingId vide '
-          '(userId="$userId", clothingId="$clothingId")');
+      debugPrint(
+        'addToCart : id vide (userId="$userId", clothingId="$clothingId")',
+      );
       return;
     }
     await _users.doc(userId).update({
@@ -20,8 +23,9 @@ class CartService {
   /// Retire l'id du vêtement du panier.
   Future<void> removeFromCart(String userId, String clothingId) async {
     if (userId.isEmpty || clothingId.isEmpty) {
-      print('removeFromCart : userId ou clothingId vide '
-          '(userId="$userId", clothingId="$clothingId")');
+      debugPrint(
+        'removeFromCart : id vide (userId="$userId", clothingId="$clothingId")',
+      );
       return;
     }
     await _users.doc(userId).update({
@@ -32,7 +36,7 @@ class CartService {
   /// Suit le panier en temps réel et renvoie les vêtements correspondants.
   Stream<List<Clothing>> watchCart(String userId) {
     if (userId.isEmpty) {
-      print('watchCart : userId vide');
+      debugPrint('watchCart : userId vide');
       return Stream.value([]);
     }
     return _users.doc(userId).snapshots().asyncMap((userDoc) async {

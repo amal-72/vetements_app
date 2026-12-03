@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 
 /// Affiche une image depuis une URL ou depuis du base64 ("data:image/...").
@@ -21,16 +22,12 @@ class ClothingImage extends StatelessWidget {
         return Image.memory(
           bytes,
           fit: fit,
-          errorBuilder: (_, __, ___) => fallback,
+          errorBuilder: (_, _, _) => fallback,
         );
       } catch (_) {
         return fallback;
       }
     }
-    return Image.network(
-      source,
-      fit: fit,
-      errorBuilder: (_, __, ___) => fallback,
-    );
+    return Image.network(source, fit: fit, errorBuilder: (_, _, _) => fallback);
   }
 }

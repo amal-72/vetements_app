@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../models/clothing.dart';
 import '../services/clothing_service.dart';
 import '../widgets/clothing_image.dart';
@@ -73,8 +74,9 @@ class BuyPage extends StatelessWidget {
                                     vertical: 3,
                                   ),
                                   decoration: BoxDecoration(
-                                    color:
-                                        scheme.primary.withValues(alpha: 0.1),
+                                    color: scheme.primary.withValues(
+                                      alpha: 0.1,
+                                    ),
                                     borderRadius: BorderRadius.circular(20),
                                   ),
                                   child: Text(

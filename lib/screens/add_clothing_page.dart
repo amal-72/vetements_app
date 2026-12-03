@@ -1,9 +1,9 @@
-
 import 'dart:convert';
-import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
+
 import '../services/category_detector.dart';
 import '../services/clothing_service.dart';
 import '../services/gemini_category_detector.dart';
@@ -46,9 +46,7 @@ class _AddClothingPageState extends State<AddClothingPage> {
   }
 
   void _msg(String text) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(text)),
-    );
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
   }
 
   /// Choisit l'image puis demande la catégorie à l'IA.
@@ -95,8 +93,7 @@ class _AddClothingPageState extends State<AddClothingPage> {
       return;
     }
 
-    final imageData =
-        'data:$_mime;base64,${base64Encode(_imageBytes!)}';
+    final imageData = 'data:$_mime;base64,${base64Encode(_imageBytes!)}';
 
     if (imageData.length > 900000) {
       _msg('Image trop lourde, choisis-en une plus petite');
@@ -120,7 +117,7 @@ class _AddClothingPageState extends State<AddClothingPage> {
       _msg('Vêtement ajouté');
       Navigator.pop(context);
     } catch (e) {
-      print('Erreur ajout vêtement : $e');
+      debugPrint('Erreur ajout vêtement : $e');
 
       if (mounted) {
         setState(() => _saving = false);
@@ -142,19 +139,14 @@ class _AddClothingPageState extends State<AddClothingPage> {
               if (_imageBytes != null)
                 SizedBox(
                   height: 220,
-                  child: Image.memory(
-                    _imageBytes!,
-                    fit: BoxFit.contain,
-                  ),
+                  child: Image.memory(_imageBytes!, fit: BoxFit.contain),
                 ),
               const SizedBox(height: 8),
               OutlinedButton.icon(
                 onPressed: _detecting ? null : _pickImage,
                 icon: const Icon(Icons.photo),
                 label: Text(
-                  _imageBytes == null
-                      ? 'Choisir une image'
-                      : "Changer l'image",
+                  _imageBytes == null ? 'Choisir une image' : "Changer l'image",
                 ),
               ),
               const SizedBox(height: 12),
@@ -178,9 +170,7 @@ class _AddClothingPageState extends State<AddClothingPage> {
                           child: SizedBox(
                             width: 20,
                             height: 20,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                            ),
+                            child: CircularProgressIndicator(strokeWidth: 2),
                           ),
                         )
                       : null,
@@ -206,9 +196,7 @@ class _AddClothingPageState extends State<AddClothingPage> {
               TextField(
                 controller: _priceCtrl,
                 keyboardType: TextInputType.number,
-                inputFormatters: [
-                  FilteringTextInputFormatter.digitsOnly,
-                ],
+                inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                 decoration: const InputDecoration(
                   labelText: 'Prix (€)',
                   border: OutlineInputBorder(),

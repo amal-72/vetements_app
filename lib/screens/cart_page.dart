@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../models/clothing.dart';
 import '../services/cart_service.dart';
 import '../widgets/clothing_image.dart';
@@ -28,11 +29,16 @@ class CartPage extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(Icons.shopping_cart_outlined,
-                    size: 64, color: Colors.grey.shade400),
+                Icon(
+                  Icons.shopping_cart_outlined,
+                  size: 64,
+                  color: Colors.grey.shade400,
+                ),
                 const SizedBox(height: 12),
-                Text('Votre panier est vide',
-                    style: TextStyle(color: Colors.grey.shade600)),
+                Text(
+                  'Votre panier est vide',
+                  style: TextStyle(color: Colors.grey.shade600),
+                ),
               ],
             ),
           );
@@ -67,8 +73,7 @@ class CartPage extends StatelessWidget {
                               const SizedBox(width: 14),
                               Expanded(
                                 child: Column(
-                                  crossAxisAlignment:
-                                      CrossAxisAlignment.start,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
                                       c.title,
@@ -96,7 +101,9 @@ class CartPage extends StatelessWidget {
                                   try {
                                     await _cart.removeFromCart(userId, c.id);
                                   } catch (e) {
-                                    print('Erreur suppression panier : $e');
+                                    debugPrint(
+                                      'Erreur suppression panier : $e',
+                                    );
                                   }
                                 },
                               ),

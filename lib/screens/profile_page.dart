@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+
 import '../services/user_service.dart';
 import 'add_clothing_page.dart';
 import 'login_page.dart';
@@ -56,7 +57,7 @@ class _ProfilePageState extends State<ProfilePage> {
         _cityCtrl.text = user.city;
       }
     } catch (e) {
-      print('Erreur chargement profil : $e');
+      debugPrint('Erreur chargement profil : $e');
     }
     if (mounted) setState(() => _loading = false);
   }
@@ -95,12 +96,11 @@ class _ProfilePageState extends State<ProfilePage> {
         city: _cityCtrl.text.trim(),
       );
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Profil enregistré')),
-        );
+        ScaffoldMessenger.of(context)
+            .showSnackBar(const SnackBar(content: Text('Profil enregistré')));
       }
     } catch (e) {
-      print('Erreur sauvegarde profil : $e');
+      debugPrint('Erreur sauvegarde profil : $e');
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('Erreur lors de la sauvegarde')),
@@ -187,10 +187,7 @@ class _ProfilePageState extends State<ProfilePage> {
               decoration: const InputDecoration(labelText: 'Ville'),
             ),
             const SizedBox(height: 24),
-            ElevatedButton(
-              onPressed: _save,
-              child: const Text('Valider'),
-            ),
+            ElevatedButton(onPressed: _save, child: const Text('Valider')),
             const SizedBox(height: 12),
             OutlinedButton.icon(
               onPressed: () => Navigator.push(

@@ -1,4 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter/foundation.dart';
+
 import '../models/app_user.dart';
 
 class AuthService {
@@ -7,7 +9,7 @@ class AuthService {
   /// Retourne l'utilisateur si login/password sont corrects, sinon null.
   Future<AppUser?> signIn(String login, String password) async {
     if (login.trim().isEmpty || password.isEmpty) {
-      print('Login ou mot de passe vide');
+      debugPrint('Login ou mot de passe vide');
       return null;
     }
     try {
@@ -18,12 +20,12 @@ class AuthService {
           .get();
 
       if (result.docs.isEmpty) {
-        print('Utilisateur introuvable');
+        debugPrint('Utilisateur introuvable');
         return null;
       }
       return AppUser.fromDoc(result.docs.first);
     } catch (e) {
-      print('Erreur de connexion : $e');
+      debugPrint('Erreur de connexion : $e');
       return null;
     }
   }
