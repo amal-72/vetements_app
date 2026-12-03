@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import '../models/clothing.dart';
 import '../services/cart_service.dart';
+import '../widgets/clothing_image.dart';
 
 class DetailPage extends StatelessWidget {
   final Clothing clothing;
   final String userId;
+
   DetailPage({super.key, required this.clothing, required this.userId});
 
   final _cart = CartService();
@@ -34,8 +36,10 @@ class DetailPage extends StatelessWidget {
         children: [
           SizedBox(
             width: 100,
-            child: Text(label,
-                style: const TextStyle(fontWeight: FontWeight.bold)),
+            child: Text(
+              label,
+              style: const TextStyle(fontWeight: FontWeight.bold),
+            ),
           ),
           Expanded(child: Text(value)),
         ],
@@ -55,17 +59,17 @@ class DetailPage extends StatelessWidget {
             children: [
               SizedBox(
                 height: 300,
-                child: Image.network(
-                  clothing.imageUrl,
+                child: ClothingImage(
+                  source: clothing.imageUrl,
                   fit: BoxFit.contain,
-                  errorBuilder: (_, __, ___) =>
-                      const Icon(Icons.image_not_supported, size: 80),
                 ),
               ),
               const SizedBox(height: 16),
-              Text(clothing.title,
-                  style: const TextStyle(
-                      fontSize: 22, fontWeight: FontWeight.bold)),
+              Text(
+                clothing.title,
+                style: const TextStyle(
+                    fontSize: 22, fontWeight: FontWeight.bold),
+              ),
               const SizedBox(height: 8),
               _row('Catégorie', clothing.category),
               _row('Taille', clothing.size),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../models/clothing.dart';
 import '../services/clothing_service.dart';
+import '../widgets/clothing_image.dart';
 
 class BuyPage extends StatelessWidget {
   final void Function(Clothing) onSelect;
@@ -33,12 +34,7 @@ class BuyPage extends StatelessWidget {
                 leading: SizedBox(
                   width: 56,
                   height: 56,
-                  child: Image.network(
-                    c.imageUrl,
-                    fit: BoxFit.cover,
-                    errorBuilder: (_, __, ___) =>
-                        const Icon(Icons.image_not_supported),
-                  ),
+                  child: ClothingImage(source: c.imageUrl),
                 ),
                 title: Text(c.title),
                 subtitle: Text('Taille : ${c.size}'),
