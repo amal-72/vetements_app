@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../services/user_service.dart';
+import '../theme/app_theme.dart';
 import 'add_clothing_page.dart';
 import 'login_page.dart';
 
@@ -121,32 +122,36 @@ class _ProfilePageState extends State<ProfilePage> {
   @override
   Widget build(BuildContext context) {
     if (_loading) return const Center(child: CircularProgressIndicator());
-    final scheme = Theme.of(context).colorScheme;
+    final login = _loginCtrl.text;
 
     return Center(
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 500),
+        constraints: const BoxConstraints(maxWidth: 520),
         child: ListView(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(24),
           children: [
             Center(
               child: CircleAvatar(
-                radius: 40,
-                backgroundColor: scheme.primary.withValues(alpha: 0.12),
-                child: Icon(Icons.person, size: 44, color: scheme.primary),
-              ),
-            ),
-            const SizedBox(height: 8),
-            Center(
-              child: Text(
-                _loginCtrl.text,
-                style: const TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w600,
+                radius: 38,
+                backgroundColor: AppColors.ink,
+                child: Text(
+                  login.isEmpty ? '?' : login[0].toUpperCase(),
+                  style: AppTheme.serif(32, color: Colors.white),
                 ),
               ),
             ),
-            const SizedBox(height: 20),
+            const SizedBox(height: 14),
+            Center(child: Text(login, style: AppTheme.serif(26))),
+            const SizedBox(height: 4),
+            Center(
+              child: Text(
+                'MON PROFIL',
+                style: AppTheme.caps(color: AppColors.gold),
+              ),
+            ),
+            const SizedBox(height: 32),
+            Text('INFORMATIONS PERSONNELLES', style: AppTheme.caps()),
+            const SizedBox(height: 14),
             TextField(
               controller: _loginCtrl,
               readOnly: true,
@@ -166,10 +171,12 @@ class _ProfilePageState extends State<ProfilePage> {
               onTap: _pickBirthday,
               decoration: const InputDecoration(
                 labelText: 'Anniversaire',
-                suffixIcon: Icon(Icons.calendar_today),
+                suffixIcon: Icon(Icons.calendar_today_outlined),
               ),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 24),
+            Text('ADRESSE', style: AppTheme.caps()),
+            const SizedBox(height: 14),
             TextField(
               controller: _addressCtrl,
               decoration: const InputDecoration(labelText: 'Adresse'),
@@ -186,7 +193,7 @@ class _ProfilePageState extends State<ProfilePage> {
               controller: _cityCtrl,
               decoration: const InputDecoration(labelText: 'Ville'),
             ),
-            const SizedBox(height: 24),
+            const SizedBox(height: 28),
             ElevatedButton(onPressed: _save, child: const Text('Valider')),
             const SizedBox(height: 12),
             OutlinedButton.icon(

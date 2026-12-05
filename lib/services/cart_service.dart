@@ -33,6 +33,15 @@ class CartService {
     });
   }
 
+  /// Nombre d'articles dans le panier, en temps réel (pastille de la barre).
+  Stream<int> watchCartCount(String userId) {
+    if (userId.isEmpty) return Stream.value(0);
+    return _users.doc(userId).snapshots().map((doc) {
+      final ids = List<String>.from(doc.data()?['cart'] ?? []);
+      return ids.where((id) => id.trim().isNotEmpty).length;
+    });
+  }
+
   /// Suit le panier en temps réel et renvoie les vêtements correspondants.
   Stream<List<Clothing>> watchCart(String userId) {
     if (userId.isEmpty) {
