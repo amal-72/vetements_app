@@ -11,12 +11,10 @@ d'une pièce, de gérer un panier, de modifier son profil et d'ajouter un nouvea
 
 ## Comptes de test
 
-| Login | Mot de passe |
-|-------|--------------|
-| `Alice` | `1234` |
-| `bob` | `5678` |
+- **Login** : `Alice` / **Mot de passe** : `1234`
+- **Login** : `bob` / **Mot de passe** : `5678`
 
-Le login : `Alice` s'écrit avec une majuscule, `bob` en minuscules.
+Le login est sensible à la casse : `Alice` s'écrit avec une majuscule, `bob` en minuscules.
 
 ---
 
@@ -27,6 +25,8 @@ Le login : `Alice` s'écrit avec une majuscule, `bob` en minuscules.
 L'application est conçue et testée **uniquement sur Google Chrome** (Flutter Web). Les plateformes
 Android, iOS et Windows ne sont pas configurées pour ce projet.
 
+Une connexion internet est nécessaire (Cloud Firestore et l'API Gemini sont des services en ligne).
+
 ### Lancement
 
 ```bash
@@ -34,39 +34,26 @@ flutter pub get
 flutter run -d chrome
 ```
 
-### Clé Gemini (nécessaire pour la détection IA)
+### Clé Gemini (détection IA)
 
-La détection automatique de la catégorie (US#6) utilise l'API **Gemini**. Pour des raisons de sécurité,
-**la clé n'est pas publiée dans le dépôt** : le fichier `lib/config/secrets.dart` contient une clé vide.
+La détection automatique de la catégorie (US#6) utilise l'API **Gemini**. La clé n'est pas dans le code :
+elle est stockée dans Cloud Firestore (collection `config`, document `gemini`) et lue par l'application.
+**Aucune manipulation n'est nécessaire** : l'IA fonctionne directement après `flutter run -d chrome`.
 
-Pour activer l'IA :
-
-1. Ouvrir `lib/config/secrets.dart`.
-2. Coller la clé fournie dans le mail de rendu :
-
-```dart
-class Secrets {
-  static const geminiKey = 'COLLER_LA_CLE_ICI';
-}
-```
-
-3. Relancer complètement l'application (`q` puis `flutter run -d chrome`).
-
-Sans cette clé, toutes les fonctionnalités marchent, sauf la détection automatique de la catégorie
-dans le formulaire d'ajout d'un vêtement.
+En secours, la clé peut aussi être placée dans `lib/config/secrets.dart` (variable `geminiKey`).
 
 ---
 
 ## Fonctionnalités réalisées
 
-| User Story | Description | État |
-|------------|-------------|------|
-| US#1 | Login (vérification en base, application stable si l'utilisateur n'existe pas ou si les champs sont vides) | Réalisée |
-| US#2 | Liste des vêtements, barre de navigation Acheter / Panier / Profil | Réalisée |
-| US#3 | Détail d'un vêtement, boutons Retour et Ajouter au panier (enregistré en base) | Réalisée |
-| US#4 | Panier avec total général et suppression d'un article par la croix | Réalisée |
-| US#5 | Profil modifiable (login en lecture seule, mot de passe masqué, code postal numérique), boutons Valider et Se déconnecter | Réalisée |
-| US#6 | Ajout d'un vêtement depuis le profil, catégorie non éditable détectée par l'IA à partir de l'image | Réalisée |
+- **US#1 - Login** : vérification en base, application stable si l'utilisateur n'existe pas ou si les champs sont vides.
+- **US#2 - Liste des vêtements** : barre de navigation Acheter / Panier / Profil.
+- **US#3 - Détail d'un vêtement** : boutons Retour et Ajouter au panier (enregistré en base).
+- **US#4 - Panier** : total général et suppression d'un article par la croix.
+- **US#5 - Profil** : informations modifiables (login en lecture seule, mot de passe masqué, code postal numérique), boutons Valider et Se déconnecter.
+- **US#6 - Ajout d'un vêtement** : depuis le profil, avec catégorie non éditable détectée par l'IA à partir de l'image.
+
+Toutes les User Stories sont réalisées.
 
 ---
 
@@ -87,25 +74,21 @@ dans le formulaire d'ajout d'un vêtement.
 
 Les vêtements de la collection `clothes` utilisent les images suivantes (stockées par URL).
 
-| Vêtement | Lien de l'image |
-|----------|-----------------|
-| Pantalon chino noir | https://www.tedwilliamsmenswear.com/cdn/shop/files/mtrs3112-buaa-1_942d6a5b-c5cf-4cc9-92f3-8000dd0d4e44-Photoroom.jpg?v=1761653132&width=1200 |
-| Jean bleu | https://hips.hearstapps.com/hmg-prod/images/capture-2020-11-08-11-13-40-2-1604831116.png?crop=1xw:1xh;center,top |
-| Chemise bleue | https://tse4.mm.bing.net/th/id/OIP.2_ZkD8-1NAgs_GCsdgWvngHaLH?r=0&w=2333&h=3500&rs=1&pid=ImgDetMain&o=7&rm=3 |
-| Pull en laine | https://tse3.mm.bing.net/th/id/OIP.mdYKk-DyRqtAKpv-yRMoaQHaJ4?r=0&rs=1&pid=ImgDetMain&o=7&rm=3 |
-| Short de sport | https://tse1.mm.bing.net/th/id/OIP.9sYnJfx60yeieKeEGiPzOQHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3 |
-| Veste en jean | https://tse4.mm.bing.net/th/id/OIP.TsffyugvcgNbhsXtr3eCVgHaHu?r=0&rs=1&pid=ImgDetMain&o=7&rm=3 |
-| T-shirt noir basique | https://tse1.mm.bing.net/th/id/OIP.CZIwlMXxvlL4qTYXUiSkqwHaH1?r=0&rs=1&pid=ImgDetMain&o=7&rm=3 |
+- **Pantalon chino noir** : https://www.tedwilliamsmenswear.com/cdn/shop/files/mtrs3112-buaa-1_942d6a5b-c5cf-4cc9-92f3-8000dd0d4e44-Photoroom.jpg?v=1761653132&width=1200
+- **Jean bleu** : https://hips.hearstapps.com/hmg-prod/images/capture-2020-11-08-11-13-40-2-1604831116.png?crop=1xw:1xh;center,top
+- **Chemise bleue** : https://tse4.mm.bing.net/th/id/OIP.2_ZkD8-1NAgs_GCsdgWvngHaLH?r=0&w=2333&h=3500&rs=1&pid=ImgDetMain&o=7&rm=3
+- **Pull en laine** : https://tse3.mm.bing.net/th/id/OIP.mdYKk-DyRqtAKpv-yRMoaQHaJ4?r=0&rs=1&pid=ImgDetMain&o=7&rm=3
+- **Short de sport** : https://tse1.mm.bing.net/th/id/OIP.9sYnJfx60yeieKeEGiPzOQHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3
+- **Veste en jean** : https://tse4.mm.bing.net/th/id/OIP.TsffyugvcgNbhsXtr3eCVgHaHu?r=0&rs=1&pid=ImgDetMain&o=7&rm=3
+- **T-shirt noir basique** : https://tse1.mm.bing.net/th/id/OIP.CZIwlMXxvlL4qTYXUiSkqwHaH1?r=0&rs=1&pid=ImgDetMain&o=7&rm=3
 
 ### Vêtements ajoutés avec le formulaire (US#6, images importées)
 
 Deux vêtements ont été ajoutés depuis l'application, avec une image importée depuis l'ordinateur. Leur
 image est stockée en base64 (valeur commençant par `data:image/...`) et non par une URL.
 
-| Vêtement | Image | Catégorie |
-|----------|-------|-----------|
-| Jean straight | Image importée (base64, format JPEG) | Pantalon |
-| T-shirt blanc Lefties | Image importée (base64) | Haut |
+- **Jean straight** : image importée (base64, format JPEG), catégorie : Pantalon.
+- **T-shirt blanc Lefties** : image importée (base64), catégorie : Haut.
 
 ---
 
@@ -115,7 +98,7 @@ image est stockée en base64 (valeur commençant par `data:image/...`) et non pa
 lib/
   main.dart                       Point d'entrée, initialisation de Firebase
   firebase_options.dart           Configuration Firebase (généré par FlutterFire)
-  config/secrets.dart             Clé Gemini (vide dans le dépôt)
+  config/secrets.dart             Clé Gemini de secours (vide dans le dépôt)
   models/                         app_user.dart, clothing.dart
   services/                       auth, panier, vêtements, profil, détection de catégorie
   screens/                        login, accueil, acheter, détail, panier, profil, ajout
@@ -128,3 +111,7 @@ lib/
 - **`users`** : `login`, `password`, `birthday`, `address`, `zipCode`, `city`, `cart` (liste d'identifiants
   de vêtements)
 - **`clothes`** : `title`, `imageUrl`, `category`, `size`, `brand`, `price`
+- **`config`** : document `gemini`, champ `key` (clé de l'API Gemini lue par l'application)
+
+---
+
