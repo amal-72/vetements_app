@@ -12,7 +12,7 @@ d'une pièce, de gérer un panier, de modifier son profil et d'ajouter un nouvea
 ## Comptes de test
 
 - **Login** : `Alice` / **Mot de passe** : `1234`
-- **Login** : `bob` / **Mot de passe** : `5678`
+- **Login** : `Bob` / **Mot de passe** : `5678`
 
 Le login est sensible à la casse : `Alice` s'écrit avec une majuscule, `bob` en minuscules.
 
