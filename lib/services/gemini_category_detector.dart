@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
@@ -7,8 +8,8 @@ import '../config/secrets.dart';
 import 'category_detector.dart';
 
 class GeminiCategoryDetector implements CategoryDetector {
-  // Clé lue dans lib/config/secrets.dart (ou passée avec --dart-define).
-  static const _apiKey = String.fromEnvironment(
+  // Clé locale (secrets.dart ou --dart-define) : prioritaire si renseignée.
+  static const _localKey = String.fromEnvironment(
     'GEMINI_KEY',
     defaultValue: Secrets.geminiKey,
   );
@@ -23,11 +24,32 @@ class GeminiCategoryDetector implements CategoryDetector {
     'Chaussures',
   ];
 
+  // Clé lue dans Firestore (config/gemini), gardée en mémoire.
+  static String? _cachedKey;
+
+  /// Retourne la clé : locale d'abord, sinon celle stockée dans Firestore.
+  Future<String> _loadKey() async {
+    if (_localKey.isNotEmpty) return _localKey;
+    if (_cachedKey != null && _cachedKey!.isNotEmpty) return _cachedKey!;
+    try {
+      final doc = await FirebaseFirestore.instance
+          .collection('config')
+          .doc('gemini')
+          .get();
+      _cachedKey = (doc.data()?['key'] ?? '').toString().trim();
+    } catch (e) {
+      debugPrint('Lecture de la clé Gemini impossible : $e');
+    }
+    return _cachedKey ?? '';
+  }
+
   @override
   Future<String?> detect(Uint8List imageBytes, String mimeType) async {
-    if (_apiKey.isEmpty) {
+    final apiKey = await _loadKey();
+    if (apiKey.isEmpty) {
       debugPrint(
-        'Clé Gemini absente : renseigne-la dans lib/config/secrets.dart',
+        'Clé Gemini absente : renseigne config/gemini dans Firestore '
+        'ou lib/config/secrets.dart',
       );
       return null;
     }
@@ -43,7 +65,7 @@ class GeminiCategoryDetector implements CategoryDetector {
         uri,
         headers: {
           'Content-Type': 'application/json',
-          'x-goog-api-key': _apiKey,
+          'x-goog-api-key': apiKey,
         },
         body: jsonEncode({
           'contents': [
